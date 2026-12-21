@@ -26,8 +26,10 @@
 
 ## 怎么用
 
-1. **加载扩展**：在 EGO / Chrome / Edge 地址栏打开 `chrome://extensions`，打开右上角「开发者模式」，点「加载已解压的扩展程序」，选择本项目里的 `extension` 文件夹。
-2. **运行桌面小助手**（Windows 10/11）：运行 `helper\install.ps1`，或从 GitHub Releases 下载 `EdgeUrlFormatHelper.exe` 并运行。小助手没有窗口，只驻留在任务栏托盘。
+> 详细图文步骤见 [`INSTALL.md`](INSTALL.md)；想让 Agent 自动安装，把 [`AGENTS.md`](AGENTS.md) 和 [`INSTALL.md`](INSTALL.md) 发给它，或直接运行根目录的 `install.ps1`。
+
+1. **安装并启动桌面小助手**（Windows 10/11）：在项目根目录运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`，或从 GitHub Releases 下载并运行 `EdgeUrlFormatHelper.exe`。小助手没有窗口，只驻留在任务栏托盘。
+2. **加载扩展**：在 EGO / Chrome / Edge 地址栏打开 `chrome://extensions`，打开右上角「开发者模式」，点「加载已解压的扩展程序」，选择本项目里的 `extension` 文件夹（不是整个项目）。
 3. **复制**：打开想复制的网页，等页面加载完成，在地址栏按 `Ctrl+C`，再到 Word、笔记或聊天框里按 `Ctrl+V`。
 
 > 为什么需要小助手：浏览器扩展无法拦截地址栏里的 `Ctrl+C`。小助手监听 Windows 剪贴板，把地址栏复制出来的纯文本网址补全成与 Edge 实测一致的格式，并通过本机 `127.0.0.1:47653` 与扩展通信。
@@ -37,6 +39,9 @@
 ```
 URL复制扩展/
 ├─ README.md                    本文件
+├─ INSTALL.md                   安装说明（用户版）
+├─ AGENTS.md                    安装说明（给 Agent 自动执行）
+├─ install.ps1                  一键安装小助手并输出扩展目录
 ├─ extension/                   Chromium 扩展（在 EGO / Chrome / Edge 里加载此目录）
 │  ├─ manifest.json             MV3 清单（仅保留 storage / tabs / scripting / alarms）
 │  ├─ lib.js                    设置、HTML 转义、助手桥接公共库

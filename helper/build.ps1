@@ -1,4 +1,4 @@
-# 编译桌面剪贴板助手（使用 Windows 自带的 .NET Framework 4.x csc，无需安装 SDK）
+﻿# 编译桌面剪贴板助手（使用 Windows 自带的 .NET Framework 4.x csc，无需安装 SDK）
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $here

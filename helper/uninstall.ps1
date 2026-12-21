@@ -1,4 +1,4 @@
-# 卸载桌面剪贴板助手（不会动扩展，也不会动浏览器配置）
+﻿# 卸载桌面剪贴板助手（不会动扩展，也不会动浏览器配置）
 $ErrorActionPreference = 'SilentlyContinue'
 $installDir = Join-Path $env:LOCALAPPDATA 'EdgeUrlFormatHelper'
 $startupDir = [Environment]::GetFolderPath('Startup')

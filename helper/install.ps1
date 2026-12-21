@@ -1,4 +1,4 @@
-# 安装桌面剪贴板助手到当前用户（不需要管理员权限）
+﻿# 安装桌面剪贴板助手到当前用户（不需要管理员权限）
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $builtExe = Join-Path $here 'bin\EdgeUrlFormatHelper.exe'
