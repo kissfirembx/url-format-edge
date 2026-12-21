@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 1280px; height: 800px; overflow: hidden;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #172033;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(160deg, #f7fbff 0%, #eaf4ff 52%, #f6faff 100%);
+}
+.bg-deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bg-deco::before {
+  content: ""; position: absolute; width: 620px; height: 620px; right: -180px; top: -260px;
+  background: radial-gradient(circle, rgba(44, 138, 226, .20), rgba(44, 138, 226, 0) 68%);
+}
+.bg-deco::after {
+  content: ""; position: absolute; width: 560px; height: 560px; left: -200px; bottom: -280px;
+  background: radial-gradient(circle, rgba(28, 180, 160, .15), rgba(28, 180, 160, 0) 68%);
+}
+.dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(20, 90, 160, .10) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.12) 55%, rgba(0,0,0,.35));
+}
+.topbar { position: absolute; left: 54px; right: 54px; top: 34px; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; color: #123a63; letter-spacing: .2px; }
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #3394e6, #0f6cbd 62%, #0a5598);
+  box-shadow: 0 6px 14px rgba(15, 108, 189, .28);
+}
+.brand small { font-size: 14px; font-weight: 500; color: #54718c; margin-left: 2px; }
+.top-tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.82); border: 1px solid rgba(20, 90, 160, .14);
+  font-size: 15px; font-weight: 600; color: #35536f; box-shadow: 0 4px 14px rgba(20, 70, 120, .06);
+}
+.top-tag i { width: 8px; height: 8px; border-radius: 50%; background: #17a673; display: inline-block; }
+.h1 { font-size: 50px; line-height: 1.18; font-weight: 800; letter-spacing: -0.6px; color: #10233c; margin: 0; }
+.h1 em { font-style: normal; color: #0f6cbd; }
+.sub { margin: 14px 0 0; font-size: 21px; line-height: 1.5; color: #536980; font-weight: 500; }
+kbd {
+  display: inline-block; padding: 2px 9px 3px; border-radius: 7px; background: #fff;
+  border: 1px solid #c8d6e5; border-bottom-width: 3px; font-family: inherit;
+  font-size: .88em; font-weight: 700; color: #23425f; line-height: 1.2;
+}

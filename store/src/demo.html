@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>URL 格式设置 · 演示动画</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 960px; height: 540px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #172033; -webkit-font-smoothing: antialiased;
+    background: linear-gradient(155deg, #f8fbff 0%, #e8f3ff 55%, #f3f9ff 100%);
+  }
+  .bg-deco { position: absolute; inset: 0; overflow: hidden; }
+  .bg-deco::before { content: ""; position: absolute; width: 460px; height: 460px; right: -150px; top: -220px; background: radial-gradient(circle, rgba(44,138,226,.2), rgba(44,138,226,0) 68%); }
+  .bg-deco::after { content: ""; position: absolute; width: 420px; height: 420px; left: -170px; bottom: -240px; background: radial-gradient(circle, rgba(28,180,160,.15), rgba(28,180,160,0) 68%); }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(20,90,160,.09) 1.1px, transparent 1.1px); background-size: 24px 24px; }
+
+  /* 顶部栏 */
+  .top { position: absolute; left: 32px; right: 32px; top: 20px; height: 40px; display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: #123a63; }
+  .brand-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#3394e6,#0f6cbd 62%,#0a5598); box-shadow: 0 4px 10px rgba(15,108,189,.28); }
+  .brand small { font-size: 13px; font-weight: 600; color: #5a7690; }
+  .state-pill {
+    height: 38px; border-radius: 19px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 16px; font-weight: 800; background: #eef2f6; color: #5d7084;
+    border: 1px solid #d8e2ec; box-shadow: 0 3px 10px rgba(20,70,120,.06);
+  }
+  .state-pill .sd { width: 9px; height: 9px; border-radius: 50%; background: #94a5b7; }
+  .state-pill.on { background: #0f6cbd; color: #fff; border-color: #0f6cbd; box-shadow: 0 6px 16px rgba(15,108,189,.32); }
+  .state-pill.on .sd { background: #7df2c9; }
+
+  /* 浏览器窗口 */
+  .browser {
+    position: absolute; left: 30px; top: 78px; width: 548px; height: 392px; z-index: 5;
+    background: #fff; border-radius: 18px; overflow: hidden;
+    border: 1.5px solid rgba(20,80,140,.16);
+    box-shadow: 0 16px 36px rgba(20,70,120,.12);
+  }
+  .browser-bar { height: 42px; background: #e9f1f9; border-bottom: 1px solid #d9e4ef; display: flex; align-items: center; padding: 0 13px; gap: 10px; }
+  .lights { display: flex; gap: 6px; flex: none; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .lights i:nth-child(1){background:#ff6259}.lights i:nth-child(2){background:#ffbd2e}.lights i:nth-child(3){background:#28c840}
+  .address {
+    flex: 1; height: 29px; border-radius: 999px; background: #fff; border: 1.5px solid #cedcea;
+    display: flex; align-items: center; gap: 7px; padding: 0 12px; font-size: 13.5px; color: #435e77; font-weight: 600;
+    white-space: nowrap; overflow: hidden; position: relative;
+  }
+  .address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .address svg { flex: none; }
+
+  .page { padding: 13px 17px; height: 350px; background: #fff; position: relative; }
+  .yt-nav { display: flex; align-items: center; gap: 10px; height: 32px; }
+  .yt-logo { display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 800; color: #222; letter-spacing: -.3px; flex: none; }
+  .yt-mark { width: 34px; height: 22px; border-radius: 6px; background: #ff0033; display: flex; align-items: center; justify-content: center; }
+  .yt-search { flex: 1; height: 26px; border-radius: 999px; background: #f2f5f8; border: 1px solid #e2e8f0; display: flex; align-items: center; padding: 0 10px; color: #a3b1c0; font-size: 11.5px; font-weight: 500; }
+  .yt-avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg,#b9d9f6,#6caddf); flex: none; }
+  .yt-main { display: flex; gap: 15px; margin-top: 13px; }
+  .thumb { width: 216px; height: 124px; border-radius: 12px; flex: none; position: relative; overflow: hidden; background: linear-gradient(135deg, #6cb8ee 0%, #1d79c6 55%, #0c4e90 100%); }
+  .thumb::before { content: ""; position: absolute; width: 150px; height: 150px; right: -50px; top: -60px; border-radius: 50%; background: rgba(255,255,255,.2); }
+  .thumb::after { content: ""; position: absolute; left: -30px; bottom: -50px; width: 140px; height: 100px; border-radius: 50%; background: rgba(0,40,90,.25); }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 14px rgba(0,30,70,.25); z-index: 2; }
+  .yt-info { flex: 1; min-width: 0; padding-top: 2px; }
+  .yt-title { font-size: 22px; line-height: 1.25; font-weight: 800; color: #14263a; letter-spacing: -.2px; }
+  .yt-meta { margin-top: 7px; font-size: 12.5px; color: #71859a; font-weight: 600; }
+  .yt-line { height: 9px; border-radius: 5px; background: #eef3f8; margin-top: 9px; }
+  .yt-line.s { width: 62%; } .yt-line.m { width: 82%; }
+  .yt-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; padding: 5px 9px; border-radius: 7px; background: #f2f7fc; border: 1px solid #e1ecf6; color: #607b93; font-size: 11.5px; font-weight: 700; }
+
+  .keys {
+    position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 13px;
+    background: #fff; border: 1px solid #d6e4f1; box-shadow: 0 10px 24px rgba(15,80,140,.18);
+    z-index: 12; opacity: 0; pointer-events: none;
+  }
+  .key { min-width: 38px; height: 32px; padding: 0 10px; border-radius: 8px; background: #f7fbff; border: 1.5px solid #bcd2e7; border-bottom-width: 3.5px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #1d3c57; }
+  .keys .plus { color: #8fa6ba; font-weight: 800; font-size: 14px; }
+  .key.pressed { background: #e1f0ff; border-color: #2d8fe0; transform: translateY(2px); }
+  .keys-k { display: inline-flex; align-items: center; gap: 6px; }
+
+  .copy-toast {
+    position: absolute; right: 14px; top: 51px; z-index: 12; display: flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 999px; background: #0f6cbd; color: #fff; font-size: 13px; font-weight: 800;
+    box-shadow: 0 8px 18px rgba(15,108,189,.28); opacity: 0;
+  }
+
+  /* 笔记窗口 */
+  .notepad {
+    position: absolute; left: 596px; top: 78px; width: 334px; height: 392px; z-index: 5;
+    background: #fff; border-radius: 18px; padding: 17px 18px;
+    border: 1.5px solid rgba(20,80,140,.15);
+    box-shadow: 0 16px 36px rgba(20,70,120,.11);
+    overflow: hidden;
+  }
+  .note-head { display: flex; align-items: center; justify-content: space-between; }
+  .note-title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: #1b354f; }
+  .note-title::before { content: ""; width: 5px; height: 19px; border-radius: 3px; background: #2b8be0; }
+  .note-tag { font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #eef3f8; color: #6b8197; }
+  .note-tag.hot { background: #e4f3ff; color: #0f6cbd; }
+  .note-line { margin-top: 15px; font-size: 16px; font-weight: 600; color: #33495f; }
+  .note-stage { position: absolute; left: 18px; right: 18px; top: 93px; height: 220px; }
+  .empty-hint { position: absolute; left: 2px; top: 12px; font-size: 14px; color: #a9b7c6; font-weight: 600; display: flex; align-items: center; gap: 2px; }
+  .caret { display: inline-block; width: 2px; height: 17px; background: #6b8db0; margin-left: 2px; border-radius: 1px; }
+
+  .bad-wrap { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+  .bad-url {
+    font-family: "Cascadia Mono", "Consolas", monospace; font-size: 15.5px; line-height: 1.6; color: #9d3a2f;
+    background: #fff0ec; border: 1px solid #ffcec4; border-radius: 11px; padding: 9px 11px; word-break: break-all;
+    box-shadow: 0 3px 8px rgba(160,60,40,.06);
+  }
+  .bad-cap { margin-top: 14px; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; color: #b04a3d; opacity: 0; }
+
+  .good-wrap { position: absolute; left: 0; right: 0; top: 4px; opacity: 0; }
+  .good-link {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 22px; line-height: 1.32; font-weight: 800; color: #0b63b4;
+    text-decoration: underline; text-decoration-color: #4ca4ea; text-decoration-thickness: 2.5px; text-underline-offset: 6px;
+    background: linear-gradient(180deg, rgba(226,243,255,0), rgba(201,231,255,.7)); border-radius: 8px; padding: 4px 5px 6px;
+    letter-spacing: -.3px;
+  }
+  .good-url { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #f4f8fc; border: 1px solid #dbe7f3; color: #55718c; font-size: 11.5px; font-weight: 600; }
+  .good-url span { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 11px; }
+  .good-cap { margin-top: 16px; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; color: #157a56; opacity: 0; }
+  .translated-note { margin-top: 12px; font-size: 12px; font-weight: 700; color: #6d58b8; background: #f2eeff; border-radius: 7px; padding: 5px 9px; display: inline-flex; align-items: center; gap: 5px; opacity: 0; }
+
+  .note-cap { position: absolute; left: 18px; bottom: 15px; font-size: 13px; font-weight: 700; color: #91a2b4; display: flex; align-items: center; gap: 6px; }
+
+  /* 飞行的链接图标 */
+  .flying {
+    position: absolute; width: 34px; height: 34px; border-radius: 50%; z-index: 30; opacity: 0;
+    background: linear-gradient(135deg,#3a9bf0,#0f6cbd); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px rgba(15,108,189,.38); border: 2px solid #fff;
+  }
+
+  /* 鼠标指针 */
+  .pointer { position: absolute; z-index: 35; opacity: 0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+  .ripple { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #2b8be0; z-index: 34; opacity: 0; }
+
+  /* 底部字幕 */
+  .subtitle { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; z-index: 40; }
+  .sub-inner { display: inline-flex; align-items: center; gap: 9px; padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,.92); border: 1px solid rgba(20,80,140,.15); box-shadow: 0 8px 20px rgba(20,70,120,.10); font-size: 18px; font-weight: 800; color: #234663; }
+  .sub-inner .sdot { width: 9px; height: 9px; border-radius: 50%; background: #0f6cbd; }
+
+  /* 片尾卡 */
+  .endcard {
+    position: absolute; inset: 0; z-index: 100; opacity: 0; overflow: hidden;
+    background: linear-gradient(135deg, #073d6c 0%, #0d61ac 48%, #1a88dc 100%);
+    color: #fff; text-align: center;
+  }
+  .endcard .eb1 { position: absolute; width: 520px; height: 520px; right: -160px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(137,224,255,.34), rgba(137,224,255,0) 68%); }
+  .endcard .eb2 { position: absolute; width: 480px; height: 480px; left: -190px; bottom: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(79,226,190,.25), rgba(79,226,190,0) 68%); }
+  .endcard .edots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.2px); background-size: 25px 25px; opacity: .6; }
+  .ec-inner { position: relative; z-index: 2; padding-top: 60px; display: flex; flex-direction: column; align-items: center; }
+  .ec-icon { width: 62px; height: 62px; border-radius: 18px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,30,70,.22); }
+  .ec-brand { margin-top: 12px; font-size: 17px; font-weight: 700; color: rgba(231,246,255,.9); letter-spacing: .3px; }
+  .ec-title { margin-top: 22px; font-size: 56px; line-height: 1.2; font-weight: 800; letter-spacing: -.8px; text-shadow: 0 3px 12px rgba(0,30,70,.2); }
+  .ec-title span { color: #a9f0ff; }
+  .ec-sub { margin-top: 20px; font-size: 21px; font-weight: 600; color: rgba(228,244,255,.93); }
+  .ec-chips { display: flex; gap: 10px; margin-top: 26px; }
+  .ec-chip { padding: 8px 15px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font-size: 15px; font-weight: 700; color: #eefaff; display: inline-flex; align-items: center; gap: 6px; }
+  .ec-foot { margin-top: 24px; font-size: 13px; font-weight: 600; color: rgba(207,235,255,.72); }
+</style>
+</head>
+<body>
+<div class="bg-deco"><div class="dots"></div></div>
+
+<div class="top">
+  <div class="brand">
+    <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10.2 13.8a4.4 4.4 0 0 0 6.2 0l3-3a4.4 4.4 0 0 0-6.2-6.2l-1.4 1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13.8 10.2a4.4 4.4 0 0 0-6.2 0l-3 3a4.4 4.4 0 0 0 6.2 6.2l1.4-1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    URL 格式设置 <small>Edge 风格</small>
+  </div>
+  <div class="state-pill" id="statePill"><span class="sd"></span><span id="stateText">没开扩展</span></div>
+</div>
+
+<div class="browser" id="browser">
+  <div class="browser-bar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="address" id="address">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="#6b849c" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#6b849c" stroke-width="2"/></svg>
+      <span>youtube.com/watch?v=jNQXAC9IVRw</span>
+    </div>
+  </div>
+  <div class="page">
+    <div class="yt-nav">
+      <div class="yt-logo"><span class="yt-mark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M8 5.5l10 6.5-10 6.5v-13Z" fill="#fff"/></svg></span>YouTube</div>
+      <div class="yt-search">搜索</div>
+      <div class="yt-avatar"></div>
+    </div>
+    <div class="yt-main">
+      <div class="thumb"><div class="play"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M8 5.5l10 6.5-10 6.5v-13Z" fill="#0f6cbd"/></svg></div></div>
+      <div class="yt-info">
+        <div class="yt-title">我在动物园</div>
+        <div class="yt-meta">YouTube · 原视频</div>
+        <div class="yt-line m"></div>
+        <div class="yt-line s"></div>
+        <div class="yt-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 7.5v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>页面标题：我在动物园 - YouTube</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="keys" id="keys">
+    <span class="keys-k"><span class="key" id="keyCtrl">Ctrl</span><span class="plus">+</span><span class="key" id="keyC">C</span></span>
+  </div>
+  <div class="copy-toast" id="copyToast">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="copyToastText">已复制网址</span>
+  </div>
+</div>
+
+<div class="notepad" id="notepad">
+  <div class="note-head">
+    <div class="note-title">我的笔记</div>
+    <div class="note-tag" id="noteTag">粘贴区</div>
+  </div>
+  <div class="note-line">今天看到的视频：</div>
+  <div class="note-stage">
+    <div class="empty-hint" id="emptyHint">在这里按 <b style="margin:0 2px">Ctrl+V</b> 粘贴<span class="caret" id="caret"></span></div>
+
+    <div class="bad-wrap" id="badWrap">
+      <div class="bad-url">https://www.youtube.com/watch?v=jNQXAC9IVRw</div>
+      <div class="bad-cap" id="badCap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        一长串网址，难读又难认
+      </div>
+    </div>
+
+    <div class="good-wrap" id="goodWrap">
+      <div class="good-link" id="goodLink">我在动物园 - YouTube
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="good-url">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.4 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.2-1.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>youtube.com/watch?v=jNQXAC9IVRw</span>
+      </div>
+      <div class="good-cap" id="goodCap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M7.8 12.4l2.8 2.8 5.6-5.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        标题超链接，点一下就能打开
+      </div>
+      <div class="translated-note" id="translatedNote">外文网页翻译后，复制的是译文标题</div>
+    </div>
+  </div>
+  <div class="note-cap" id="noteCap"><span>✎</span><span id="noteCapText">等待粘贴…</span></div>
+</div>
+
+<div class="flying" id="flying"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M10.2 13.8a4.4 4.4 0 0 0 6.2 0l3-3a4.4 4.4 0 0 0-6.2-6.2l-1.4 1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13.8 10.2a4.4 4.4 0 0 0-6.2 0l-3 3a4.4 4.4 0 0 0 6.2 6.2l1.4-1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="ripple" id="ripple"></div>
+<div class="pointer" id="pointer"><svg width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M3 2.5l17.5 11.2-7.6 1.6 4.1 8.1-3.7 1.8-4.1-8.2-5.4 5.4L3 2.5Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+
+<div class="subtitle"><div class="sub-inner"><span class="sdot"></span><span id="subText">不开扩展：普通复制</span></div></div>
+
+<div class="endcard" id="endcard">
+  <div class="eb1"></div><div class="eb2"></div><div class="edots"></div>
+  <div class="ec-inner">
+    <div class="ec-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M10.2 13.8a4.4 4.4 0 0 0 6.2 0l3-3a4.4 4.4 0 0 0-6.2-6.2l-1.4 1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13.8 10.2a4.4 4.4 0 0 0-6.2 0l-3 3a4.4 4.4 0 0 0 6.2 6.2l1.4-1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div class="ec-brand">URL 格式设置 · Edge 风格</div>
+    <div class="ec-title">复制网址，<br>粘贴出来是<span>标题</span></div>
+    <div class="ec-sub">地址栏 Ctrl+C，剩下的它全自动做好。</div>
+    <div class="ec-chips">
+      <div class="ec-chip">✓ 标题超链接</div>
+      <div class="ec-chip">✓ 翻译后的标题也能复制</div>
+      <div class="ec-chip">✓ EGO / Chrome / Edge 都能用</div>
+    </div>
+    <div class="ec-foot">普通文字、图片、多个网址，扩展不会乱改</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const pulse = (a, b, x) => { const t = clamp((x - a) / (b - a)); return Math.sin(t * Math.PI); };
+  const TOTAL = 9.6;
+
+  window.__seek = function (t) {
+    t = ((t % TOTAL) + TOTAL) % TOTAL;
+    const on = t >= 4.1;
+    // 顶部状态
+    $('statePill').classList.toggle('on', on);
+    $('stateText').textContent = on ? '开了扩展' : '没开扩展';
+    // 浏览器高亮
+    const browser = $('browser');
+    const glow = smooth(4.05, 4.5, t) * (1 - smooth(7.75, 8.0, t));
+    browser.style.borderColor = on ? '#2b8be0' : 'rgba(20,80,140,.16)';
+    browser.style.boxShadow = `0 16px 36px rgba(20,70,120,.12), 0 0 0 ${6 * glow}px rgba(43,139,224,${0.10 * glow}), 0 0 ${34 * glow}px rgba(43,139,224,${0.20 * glow})`;
+    const notepad = $('notepad');
+    notepad.style.borderColor = on ? '#2b8be0' : 'rgba(20,80,140,.15)';
+    notepad.style.boxShadow = `0 16px 36px rgba(20,70,120,.11), 0 0 0 ${6 * glow}px rgba(43,139,224,${0.10 * glow}), 0 0 ${34 * glow}px rgba(43,139,224,${0.20 * glow})`;
+
+    // 地址栏焦点（两段复制动作）
+    const act1 = t >= 0.75 && t < 1.85;
+    const act2 = t >= 4.55 && t < 5.62;
+    const focus = act1 || act2;
+    $('address').style.borderColor = focus ? '#2b8be0' : '#cedcea';
+    $('address').style.boxShadow = focus ? '0 0 0 3px rgba(43,139,224,.20)' : 'none';
+    $('address').style.background = focus ? '#f7fbff' : '#fff';
+
+    // Ctrl+C 键帽
+    let keyOp = 0, keyPress = 0;
+    if (t >= 0.86 && t < 1.82) { keyOp = smooth(0.86, 1.0, t) * (1 - smooth(1.62, 1.82, t)); keyPress = pulse(1.14, 1.42, t); }
+    if (t >= 4.66 && t < 5.58) { keyOp = smooth(4.66, 4.8, t) * (1 - smooth(5.38, 5.58, t)); keyPress = pulse(4.94, 5.22, t); }
+    $('keys').style.opacity = keyOp;
+    $('keys').style.transform = `translateX(-50%) translateY(${(1 - keyOp) * 6}px) scale(${0.94 + 0.06 * keyOp})`;
+    $('keyCtrl').classList.toggle('pressed', keyPress > 0.45);
+    $('keyC').classList.toggle('pressed', keyPress > 0.45);
+
+    // 复制成功提示
+    let toastOp = 0, toastTxt = '';
+    if (t >= 1.4 && t < 1.95) { toastOp = smooth(1.4, 1.48, t) * (1 - smooth(1.78, 1.95, t)); toastTxt = '已复制网址'; }
+    if (t >= 5.2 && t < 5.72) { toastOp = smooth(5.2, 5.28, t) * (1 - smooth(5.55, 5.72, t)); toastTxt = '已复制标题链接'; }
+    $('copyToast').style.opacity = toastOp;
+    $('copyToastText').textContent = toastTxt || '已复制网址';
+    $('copyToast').style.transform = `translateY(${(1 - toastOp) * -5}px)`;
+
+    // 飞行图标 1.56-1.96 / 5.36-5.80
+    let fly = null;
+    if (t >= 1.56 && t <= 1.98) fly = { p: smooth(1.56, 1.98, t), op: smooth(1.56, 1.64, t) * (1 - smooth(1.88, 1.98, t)) };
+    if (t >= 5.36 && t <= 5.82) fly = { p: smooth(5.36, 5.82, t), op: smooth(5.36, 5.44, t) * (1 - smooth(5.72, 5.82, t)) };
+    const flying = $('flying');
+    if (fly) {
+      const x0 = 430, y0 = 100, x1 = 770, y1 = 260, cx = 640, cy = 40;
+      const p = fly.p;
+      const x = (1 - p) * (1 - p) * x0 + 2 * (1 - p) * p * cx + p * p * x1;
+      const y = (1 - p) * (1 - p) * y0 + 2 * (1 - p) * p * cy + p * p * y1;
+      flying.style.left = (x - 17) + 'px'; flying.style.top = (y - 17) + 'px';
+      flying.style.opacity = fly.op; flying.style.transform = `scale(${0.8 + 0.25 * Math.sin(p * Math.PI)}) rotate(${p * 20}deg)`;
+    } else { flying.style.opacity = 0; }
+
+    // 空白提示
+    const emptyOp = 1 - smooth(1.86, 1.94, t) + smooth(5.56, 5.66, t) * 0; // 第二次直接切到好链接
+    const emptyVisible = t < 1.92 || (t >= 4.1 && t < 5.52);
+    $('emptyHint').style.opacity = emptyVisible ? 1 : 0;
+    $('emptyHint').style.display = emptyVisible ? 'flex' : 'none';
+    $('caret').style.opacity = 0.35 + 0.65 * Math.abs(Math.sin(t * 5.2));
+
+    // 差结果 1.92-4.08
+    const badOp = smooth(1.9, 2.0, t) * (1 - smooth(3.92, 4.08, t));
+    $('badWrap').style.opacity = badOp;
+    $('badWrap').style.transform = `translateY(${(1 - smooth(1.9, 2.06, t)) * 10}px)`;
+    $('badCap').style.opacity = smooth(2.75, 2.95, t) * (1 - smooth(3.92, 4.05, t));
+
+    // 好结果 5.6 起
+    const goodIn = smooth(5.6, 5.82, t);
+    const goodOut = smooth(7.72, 7.92, t);
+    $('goodWrap').style.opacity = goodIn * (1 - goodOut);
+    const pop = 0.9 + 0.1 * goodIn + 0.035 * pulse(5.62, 5.95, t);
+    $('goodWrap').style.transform = `translateY(${(1 - goodIn) * 12}px) scale(${pop})`;
+    $('goodWrap').style.transformOrigin = 'left top';
+    $('goodCap').style.opacity = smooth(6.45, 6.7, t) * (1 - goodOut);
+    $('translatedNote').style.opacity = smooth(6.9, 7.15, t) * (1 - goodOut);
+
+    // 笔记标签 & 底部状态
+    const tag = $('noteTag');
+    if (t >= 1.9 && t < 4.08) { tag.textContent = '普通复制'; tag.classList.remove('hot'); }
+    else if (t >= 5.55) { tag.textContent = '自动增强'; tag.classList.add('hot'); }
+    else { tag.textContent = '粘贴区'; tag.classList.remove('hot'); }
+    let capText = '等待粘贴…';
+    if (t >= 1.9 && t < 4.08) capText = '粘贴结果：普通网址';
+    if (t >= 5.55) capText = '粘贴结果：标题超链接';
+    $('noteCapText').textContent = capText;
+
+    // 指针和点击 6.5-7.55
+    const ptrOp = smooth(6.5, 6.68, t) * (1 - smooth(7.5, 7.72, t));
+    const mv = smooth(6.55, 6.95, t);
+    const px = 800 - 72 * mv, py = 336 - 128 * mv;
+    $('pointer').style.opacity = ptrOp;
+    $('pointer').style.left = px + 'px'; $('pointer').style.top = py + 'px';
+    $('pointer').style.transform = `translate(-2px,-2px) scale(${1 - 0.12 * pulse(7.02, 7.22, t)})`;
+    const rip = pulse(6.98, 7.38, t);
+    $('ripple').style.opacity = rip > 0 ? (1 - rip) * 0.9 : 0;
+    const rs = 0.35 + rip * 1.5;
+    $('ripple').style.left = (px + 2 - 22) + 'px';
+    $('ripple').style.top = (py + 2 - 22) + 'px';
+    $('ripple').style.transform = `scale(${rs})`;
+
+    // 字幕
+    let sub = '不开扩展：普通复制';
+    if (t >= 0.78 && t < 1.86) sub = '在地址栏按 Ctrl+C';
+    else if (t >= 1.86 && t < 4.08) sub = '粘贴出来：一长串网址，难读又难认';
+    else if (t >= 4.08 && t < 4.62) sub = '现在打开「URL 格式设置」扩展';
+    else if (t >= 4.62 && t < 5.6) sub = '还是同一个网址，再按一次 Ctrl+C';
+    else if (t >= 5.6 && t < 7.75) sub = '粘贴出来：一个能点的标题链接';
+    $('subText').textContent = sub;
+    const subOp = 1 - smooth(7.68, 7.86, t);
+    document.querySelector('.subtitle').style.opacity = subOp;
+
+    // 片尾
+    const end = smooth(7.78, 8.12, t);
+    $('endcard').style.opacity = end;
+    $('endcard').style.transform = `translateY(${(1 - end) * 14}px)`;
+  };
+
+  window.__TOTAL = TOTAL;
+  if (location.search.includes('play')) {
+    const start = performance.now();
+    const tick = () => { window.__seek(((performance.now() - start) / 1000) % TOTAL); requestAnimationFrame(tick); };
+    tick();
+  } else {
+    window.__seek(0);
+  }
+})();
+</script>
+</body>
+</html>

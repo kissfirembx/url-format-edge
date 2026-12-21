@@ -1,0 +1,102 @@
+:root {
+  --accent: #0f6cbd;
+  --accent-hover: #115ea3;
+  --text: #1b1b1b;
+  --text-2: #5c5c5c;
+  --border: #e0e0e0;
+  --card: #ffffff;
+  --bg: #f3f3f3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 392px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { padding: 14px 14px 12px; }
+
+/* Header */
+.header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.logo {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: linear-gradient(135deg, #2b88d8, #0f6cbd 60%, #0b5aa0);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 108, 189, .28);
+  flex: none;
+}
+.header h1 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.header p { margin: 2px 0 0; font-size: 11.5px; color: var(--text-2); }
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+.card-label { font-size: 11.5px; font-weight: 600; color: var(--text-2); letter-spacing: .2px; }
+
+/* Toggle row */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row-title { font-size: 13.5px; font-weight: 600; }
+.row-desc { margin-top: 3px; font-size: 11.5px; color: var(--text-2); line-height: 1.4; }
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; cursor: pointer;
+  background: #8a8a8a; border-radius: 22px; transition: background .15s;
+}
+.slider::before {
+  content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%; transition: transform .15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(18px); }
+.switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Radio cards */
+.options { margin-top: 10px; padding-top: 10px; border-top: 1px solid #ededed; display: flex; flex-direction: column; gap: 8px; }
+.options.disabled { opacity: .45; pointer-events: none; }
+.radio-card {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 8px 10px; border-radius: 7px; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .12s, border-color .12s;
+}
+.radio-card:hover { background: #f5f9fd; }
+.radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+.radio-dot {
+  width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #8a8a8a;
+  flex: none; margin-top: 1px; position: relative; background: #fff;
+}
+.radio-card input:checked + .radio-dot { border-color: var(--accent); }
+.radio-card input:checked + .radio-dot::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent);
+}
+.radio-card input:checked ~ .radio-text b { color: var(--accent); }
+.radio-card:has(input:checked) { border-color: #cfe4f7; background: #f5f9fd; }
+.radio-text b { display: block; font-size: 13.5px; font-weight: 600; }
+.radio-text small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--text-2); line-height: 1.45; }
+
+/* Helper */
+.helper-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px;
+  white-space: nowrap;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.checking { color: #8a8a8a; background: #f0f0f0; }
+.badge.on { color: #107c10; background: #e6f4ea; }
+.badge.off { color: #8a6d00; background: #fff4ce; }
+.helper-desc { margin-top: 6px; font-size: 11.5px; color: var(--text-2); line-height: 1.5; }
+
+/* Footer */
+.footer { font-size: 11px; color: #777; padding: 0 2px; line-height: 1.5; }

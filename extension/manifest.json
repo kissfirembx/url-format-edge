@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "URL 格式设置（Edge 风格）",
+  "short_name": "URL 格式设置",
+  "version": "1.0.7",
+  "description": "复刻 Microsoft Edge 的「URL 格式设置」：在地址栏 Ctrl+C 复制链接时，自动写入纯文本 URL 与带页面标题的超链接，可选择「链接 / 纯文本」。",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "URL 格式设置",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:47653/*"
+  ]
+}
